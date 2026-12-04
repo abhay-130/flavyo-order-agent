@@ -6,6 +6,7 @@ import hmac
 import os
 
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 
 from agent.runtime import AgentRuntime, AgentState
@@ -37,6 +38,20 @@ def create_app(
         title="Flavyo Order Agent",
         description="A checkpointed dessert-ordering agent with human approval for writes.",
         version="1.0.0",
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://localhost:4173",
+            "http://127.0.0.1:4173",
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+        ],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
     app.state.agent_runtime = agent_runtime
 

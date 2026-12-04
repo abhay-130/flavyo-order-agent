@@ -307,7 +307,10 @@ class GeminiPlanner:
             ),
         )
         for candidate in response.candidates or []:
-            for part in candidate.content.parts or []:
+            content = candidate.content
+            if content is None:
+                continue
+            for part in content.parts or []:
                 function_call = getattr(part, "function_call", None)
                 if function_call and function_call.name:
                     return PlannerDecision(
